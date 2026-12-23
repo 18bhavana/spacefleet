@@ -63,6 +63,17 @@ button,input,.btn{font:inherit;min-height:52px;border-radius:14px}button,.btn{cu
 .cform input{min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 18px;font:inherit;width:min(100%,300px);text-transform:uppercase}
 .cform input::placeholder{text-transform:none}
 @media(max-width:700px){.ckpi{gap:10px}.ckpi .card{padding:14px}.ckpi .num{font-size:22px}.ckpi small,.ckpi p.soft{font-size:13px;line-height:1.35}.crow{grid-template-columns:26px minmax(0,1fr) 56px;padding:14px 16px}.crow .br{grid-column:2/4;grid-row:2}.chdr .br{display:none}}
+
+.fab{position:fixed;right:20px;bottom:20px;z-index:30;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.fbtn{width:60px;height:60px;border-radius:50%;border:0;background:#1da851;color:#fff;font-size:26px;cursor:pointer;box-shadow:0 14px 30px -10px #1da851aa,0 4px 12px #0003;display:grid;place-items:center;transition:transform .2s}
+.fbtn:hover{transform:scale(1.06)}.fbtn .fa-xmark,.fbtn[aria-expanded=true] .fa-comment-dots{display:none}.fbtn[aria-expanded=true] .fa-xmark{display:block}.fbtn[aria-expanded=true]{background:var(--ink);color:var(--bg)}
+.fmenu{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.fopt{display:flex;align-items:center;gap:12px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:8px 18px 8px 8px;border-radius:99px;box-shadow:0 10px 26px -10px #0006,0 0 0 1px var(--line);white-space:nowrap;animation:fopt .18s ease-out}
+.fic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font-size:18px}
+@keyframes fopt{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.fopt{animation:none}.fbtn{transition:none}}
+@media(max-width:480px){.fab{right:14px;bottom:14px}.fbtn{width:56px;height:56px}}
+@media print{.fab{display:none}}
 </style></head><body>
 <style>
 header{display:flex;align-items:center;gap:12px 24px;padding-block:16px!important}
@@ -232,6 +243,8 @@ footer{background:light-dark(#17142a,#0b0913);color:#f4f2fc;display:flex;flex-wr
 <section class="band" style="padding-top:0"><div class="card panel"><h2>Daily log</h2><table><thead><tr><th>Date</th><th>New reviews</th><th>Rating</th></tr></thead><tbody id="log"></tbody></table><button id="more">Show all days</button><p class="note">New reviews are all reviews added to your Google profile that day.</p></div></section>
 </main>
 <footer class="band" id="contact"><div><h3>The Spotlight Studio</h3><p>Google profile and review growth for local businesses in Bangalore</p></div><div class="soc"><a href="https://wa.me/918618198291" target="_blank" rel="noopener"><span class="ic" style="--c:#1da851"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></span><span><small>WhatsApp</small>86181 98291</span></a><a href="tel:+918618198291"><span class="ic" style="--c:#6b1ff2"><i class="fa-solid fa-phone" aria-hidden="true"></i></span><span><small>Call</small>86181 98291</span></a><a class="em" href="mailto:the.spotlight.studioo@gmail.com"><span class="ic" style="--c:#e3123f"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span><span><small>Email</small>the.spotlight.studioo<wbr>@gmail.com</span></a><a href="https://www.instagram.com/the.spotlight.studio/" target="_blank" rel="noopener"><span class="ic" style="--c:linear-gradient(45deg,#f9a03f,#e1306c 50%,#833ab4)"><i class="fa-brands fa-instagram" aria-hidden="true"></i></span><span><small>Instagram</small>@the.spotlight.studio</span></a></div></footer>
+<div class="fab" id="fab"><div class="fmenu" id="fmenu" hidden><a class="fopt" target="_blank" rel="noopener" href="https://wa.me/918618198291?text=Hi%20The%20Spotlight%20Studio%2C%20I%20would%20like%20to%20grow%20my%20Google%20reviews"><span class="fic" style="--c:#1da851"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></span>WhatsApp us</a><a class="fopt" href="tel:+918618198291"><span class="fic" style="--c:#6b1ff2"><i class="fa-solid fa-phone" aria-hidden="true"></i></span>Call 86181 98291</a></div><button class="fbtn" id="fbtn" type="button" aria-expanded="false" aria-controls="fmenu" aria-label="Contact us"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>
+
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
 const store={get:k=>{try{return sessionStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch{}}};
@@ -362,5 +375,8 @@ function cmpReset(){client=null;store.set('code','');store.set('typed','');$('co
 $('cfind').onsubmit=e=>{e.preventDefault();cmpOpen($('ccode').value)};
 document.querySelectorAll('[data-cmp]').forEach(b=>b.onclick=()=>cmpOpen(b.dataset.cmp));
 function cmpOpen(code){const m=$('msg');open(code,false,'compare').then(()=>{$('cmsg').textContent=m.textContent;})}
+(function(){const b=$('fbtn'),m=$('fmenu');const set=o=>{m.hidden=!o;b.setAttribute('aria-expanded',o)};
+b.onclick=e=>{e.stopPropagation();set(m.hidden)};document.addEventListener('click',e=>{if(!$('fab').contains(e.target))set(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});m.onclick=()=>set(false);})();
 addEventListener('hashchange',route);route();
 }</script></body></html>
