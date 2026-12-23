@@ -227,7 +227,7 @@ footer{background:light-dark(#17142a,#0b0913);color:#f4f2fc;display:flex;flex-wr
 <p class="soft">Or try a sample: <button class="link" type="button" data-cmp="US-SMILE-4P8K2W">dental clinic</button>, <button class="link" type="button" data-cmp="US-STYLE-9R3TQX">salon</button>, <button class="link" type="button" data-cmp="US-TORQ-6JD2MN">car care</button></p></div>
 <div id="cmpout" hidden></div></div></section></main>
 <main id="dash" hidden>
-<section class="band"><div class="who"><span class="ic" id="ini" style="--c:#ffc914;color:#17142a" aria-hidden="true"></span><div><h1 id="name" tabindex="-1"></h1><p id="meta" class="soft"></p><p id="sample">Sample data for demonstration</p></div><button id="back">Check another business</button></div></section>
+<section class="band"><div class="who"><span class="ic" id="ini" style="--c:#ffc914;color:#17142a" aria-hidden="true"></span><div><h1 id="name" tabindex="-1"></h1><p id="meta" class="soft"></p><p id="sample">Sample data for demonstration</p></div><button id="back">Log out</button></div></section>
 <section class="band" style="padding-top:0"><div class="card" id="plan"></div><div id="kpi"></div><div class="card" id="tip"><span class="ic" style="--c:#6b1ff2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M8.500 15a6 6 0 1 1 7 0v0h-7z"/></svg></span><div><small>Tip for this week</small><h3 id="tiph"></h3><p id="tipp" class="soft"></p></div></div><div class="card panel"><div class="bar"><h2 id="find2"></h2><div class="seg" role="group" aria-label="Period"><button data-p="7">7 days</button><button data-p="30">30 days</button><button data-p="0">Since joining</button></div></div><p id="read"></p><div id="bars" role="img"></div><div id="axis"></div></div></section>
 <section class="band" style="padding-top:0"><div class="card panel"><h2>Daily log</h2><table><thead><tr><th>Date</th><th>New reviews</th><th>Rating</th></tr></thead><tbody id="log"></tbody></table><button id="more">Show all days</button><p class="note">New reviews are all reviews added to your Google profile that day.</p></div></section>
 </main>
@@ -319,7 +319,7 @@ $('code').value=store.get('typed')||'';$('code').oninput=e=>store.set('typed',e.
 document.querySelectorAll('[data-code]').forEach(b=>b.onclick=()=>open(b.dataset.code));
 $('login').onclick=()=>{if(client||store.get('code')){location.hash='dashboard';return}location.hash='home';route();$('code').focus()};
 document.querySelector('#dash .seg').onclick=e=>{if(e.target.dataset.p){period=+e.target.dataset.p;draw()}};
-$('back').onclick=()=>{client=null;store.set('code','');location.hash='home'};
+$('back').onclick=()=>{client=null;store.set('code','');store.set('typed','');$('code').value='';location.hash='home'};
 $('more').onclick=()=>{all=true;draw()};
 let add=100;
 try{const v=JSON.parse(store.get('calc-us'));if(v){$('crate').value=v[0];$('ccount').value=v[1];$('cavg').value=v[2];add=v[3]}}catch{}
@@ -346,7 +346,7 @@ function drawCmp(){
   $('cmpask').hidden=!!client;$('cmpout').hidden=!client;if(!client)return;
   const c=client,days=c.days,last=days.at(-1),me={name:c.name,rating:last?last.rating:c.startRating,reviews:c.startReviews+total(days,'added'),me:true};
   const near=c.nearby||[],esc=t=>String(t).replace(/[&<>"]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]));
-  const head=`<div class="cmphead"><div><span class="pill">Compare</span><h1>${esc(c.name)} vs businesses nearby</h1><p class="soft">${esc(c.category)}, ${esc(c.area)}. Similar businesses within about 2 km.</p></div><button class="btn ghost" type="button" id="cback">Check another business</button></div>`;
+  const head=`<div class="cmphead"><div><span class="pill">Compare</span><h1>${esc(c.name)} vs businesses nearby</h1><p class="soft">${esc(c.category)}, ${esc(c.area)}. Similar businesses within about 2 km.</p></div><button class="btn ghost" type="button" id="cback">Log out</button></div>`;
   if(!near.length){$('cmpout').innerHTML=head+'<div class="card cnote"><p>We are adding the businesses near you. Check back after your next update.</p></div>';$('cback').onclick=cmpReset;return}
   const all=[me,...near].sort((a,b)=>b.reviews-a.reviews||b.rating-a.rating),rank=all.indexOf(me)+1,top=all[0],max=top.reviews||1;
   const avg=near.reduce((s,n)=>s+n.rating,0)/near.length,gap=top.me?0:top.reviews-me.reviews+1;
@@ -358,7 +358,7 @@ function drawCmp(){
     `<div class="card cnote"><p>${gap?`<b>About ${nf(gap)} more reviews would put you at the top of this list.</b> `:'<b>You have the most reviews nearby.</b> '}<span class="soft">Ratings and review counts are taken from Google Maps${last?' on '+day(last.date,1):''}. Distances are approximate.</span></p><a class="btn vio" target="_blank" rel="noopener" href="https://wa.me/918618198291?text=${encodeURIComponent(`Hi The Spotlight Studio, I compared ${c.name} with nearby businesses and would like more reviews.`)}"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>Talk to us</a></div>`;
   $('cback').onclick=cmpReset;
 }
-function cmpReset(){client=null;store.set('code','');cmpTried=true;$('ccode').value='';drawCmp();scrollTo({top:0,behavior:'instant'})}
+function cmpReset(){client=null;store.set('code','');store.set('typed','');$('code').value='';cmpTried=true;$('ccode').value='';drawCmp();scrollTo({top:0,behavior:'instant'})}
 $('cfind').onsubmit=e=>{e.preventDefault();cmpOpen($('ccode').value)};
 document.querySelectorAll('[data-cmp]').forEach(b=>b.onclick=()=>cmpOpen(b.dataset.cmp));
 function cmpOpen(code){const m=$('msg');open(code,false,'compare').then(()=>{$('cmsg').textContent=m.textContent;})}
