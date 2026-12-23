@@ -32,12 +32,43 @@ button,input,.btn{font:inherit;min-height:52px;border-radius:14px}button,.btn{cu
 .pill{display:inline-block;background:var(--pink);color:light-dark(#fff,#17142a);font-weight:600;font-size:14px;border-radius:99px;padding:5px 18px;box-shadow:0 12px 24px -10px var(--pink)}
 :focus-visible{outline:3px solid var(--mark);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.why4{counter-reset:w}.why4 .card h3::before{counter-increment:w;content:counter(w);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--yel);color:#17142a;font-size:17px;margin-bottom:14px}
+.cmpwrap{max-width:1040px;margin:0 auto}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.smp{display:inline-block;background:var(--tint);border-radius:99px;padding:2px 14px;font-size:14px;font-weight:500}
+.cmphead{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:24px}
+.cmphead h1{margin:6px 0 4px}
+.ckpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:24px}
+.ckpi .card{display:block;padding:22px 24px}
+.ckpi .num{font-size:34px;font-weight:700;line-height:1.15;margin:4px 0}.ckpi small{display:block;line-height:1.4}
+.clist{padding:8px 0}
+.crow{display:grid;grid-template-columns:34px minmax(0,1.3fr) minmax(0,1.6fr) 70px;gap:16px;align-items:center;padding:14px 24px;border-top:1px solid var(--line)}
+.crow:first-child{border-top:0}
+.crow.me{background:var(--tint)}
+.crow .rk{font-weight:700;color:var(--soft);text-align:center}
+.crow .nm b{display:block;line-height:1.3}
+.crow .nm small{color:var(--soft)}
+.crow .br{display:flex;align-items:center;gap:10px;min-width:0}
+.crow .br i{display:block;height:12px;border-radius:99px;background:light-dark(#d9d3ec,#4a4168);flex:none;min-width:4px}
+.crow.me .br i{background:var(--vio)}
+.crow .br span{font-weight:600;white-space:nowrap}
+.crow .rt{font-weight:700;text-align:right;white-space:nowrap}
+.crow .rt::after{content:" ★";color:#e8a800}
+.chdr{font-size:13px;font-weight:600;color:var(--soft);text-transform:uppercase;letter-spacing:.06em;border-top:0;padding-block:16px 6px}
+.chdr .rt::after{content:""}
+.cnote{margin-top:22px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;padding:24px 28px}
+.cnote p{max-width:620px}
+.cform{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+.cform input{min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 18px;font:inherit;width:min(100%,300px);text-transform:uppercase}
+.cform input::placeholder{text-transform:none}
+@media(max-width:700px){.ckpi{gap:10px}.ckpi .card{padding:14px}.ckpi .num{font-size:22px}.ckpi small,.ckpi p.soft{font-size:13px;line-height:1.35}.crow{grid-template-columns:26px minmax(0,1fr) 56px;padding:14px 16px}.crow .br{grid-column:2/4;grid-row:2}.chdr .br{display:none}}
 </style></head><body>
 <style>
-header{display:flex;align-items:center;gap:12px 34px;padding-block:16px!important}
+header{display:flex;align-items:center;gap:12px 24px;padding-block:16px!important}
 .logo{display:flex;align-items:center;gap:10px;font-size:20px;color:var(--ink);text-decoration:none;margin-right:auto}@media(max-width:560px){.bn small{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--soft);line-height:1.1}.bn{line-height:1.15;white-space:nowrap}}@media(max-width:380px){.logo{font-size:15px!important;gap:8px}.logo img{width:40px!important;height:40px!important}}.bn small{font-size:inherit}.logo img{width:46px;height:46px;flex:none;border-radius:50%;box-shadow:0 0 0 1px #e8dcc0,0 6px 14px -6px rgba(0,0,0,.35)}
-header nav{display:flex;gap:30px}header nav a{color:var(--soft);text-decoration:none;font-weight:500;padding:10px 0}header nav a:hover,header nav a[aria-current]{color:var(--ink)}header nav a{white-space:nowrap;position:relative;flex:none}header nav a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:3px;border-radius:3px;background:var(--mark)}header{flex-wrap:wrap;position:sticky;top:0;z-index:10;background:var(--bg);box-shadow:0 10px 24px -18px light-dark(#3a2a7a70,#000)}html{scroll-padding-top:96px}
-@media(max-width:1120px){header{padding-block:18px 6px!important;top:-78px}header .btn{box-shadow:none}header nav{order:3;flex:1 0 100%;gap:26px;overflow-x:auto;scrollbar-width:none}header .logo{flex:1 1 0}}@media(max-width:480px){.renew .acts,.say .acts{width:100%}.acts .btn{flex:1 1 100%}}@media(max-width:420px){header .btn{padding:0 16px;white-space:nowrap;font-size:15px}.logo{font-size:17px}}
+header nav{display:flex;gap:20px;font-size:15px}header nav a{color:var(--soft);text-decoration:none;font-weight:500;padding:10px 0}header nav a:hover,header nav a[aria-current]{color:var(--ink)}header nav a{white-space:nowrap;position:relative;flex:none}header nav a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:3px;border-radius:3px;background:var(--mark)}header{flex-wrap:wrap;position:sticky;top:0;z-index:10;background:var(--bg);box-shadow:0 10px 24px -18px light-dark(#3a2a7a70,#000)}html{scroll-padding-top:96px}
+@media(max-width:1279px){header{padding-block:18px 6px!important;top:-78px}header .btn{box-shadow:none}header nav{order:3;flex:1 0 100%;gap:26px;overflow-x:auto;scrollbar-width:none}header .logo{flex:1 1 0}}@media(max-width:480px){.renew .acts,.say .acts{width:100%}.acts .btn{flex:1 1 100%}}@media(max-width:420px){header .btn{padding:0 16px;white-space:nowrap;font-size:15px}.logo{font-size:17px}}
 .hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:48px 40px;align-items:center;padding-block:28px 88px!important;position:relative}
 .copy{display:grid;gap:20px}.copy h1 em{font-style:normal;color:var(--pink)}.copy>p{max-width:46ch}
 #find{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:8px;max-width:500px}#find label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
@@ -57,7 +88,7 @@ header nav{display:flex;gap:30px}header nav a{color:var(--soft);text-decoration:
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);padding-block:12px 64px!important}}
 @media(max-width:460px){.stage{height:auto;padding-top:530px;display:grid;gap:10px}.fl{position:static}.tag{position:static}.phone{left:calc(50% - 118px);width:236px;height:490px}.disc{inset:50px 10px auto;height:420px}.badge{width:78px;height:78px;right:6px;border-radius:24px}.badge svg{width:42px}.fl{padding:12px 6px;gap:8px;flex-direction:column;text-align:center}.fl .ic{width:38px;height:38px}.stage{grid-template-columns:repeat(3,minmax(0,1fr))}.tag{grid-column:1/-1}.fl b{font-size:18px}.mini{height:80px}}
 </style>
-<header class="band"><a class="logo" href="#home"><img src="../logo.png" width="46" height="46" alt=""><span class="bn"><small>The </small>Spotlight Studio</span></a><nav aria-label="Main"><a href="#home">Home</a><a href="#how">How it works</a><a href="#plans">Plans</a><a href="#calculator">Calculator</a><a href="#tips">Growth tips</a><a href="#contact">Contact</a></nav><button class="btn yel" id="login">Client login</button></header>
+<header class="band"><a class="logo" href="#home"><img src="../logo.png" width="46" height="46" alt=""><span class="bn"><small>The </small>Spotlight Studio</span></a><nav aria-label="Main"><a href="#home">Home</a><a href="#why">Why reviews</a><a href="#how">How it works</a><a href="#plans">Plans</a><a href="#calculator">Calculator</a><a href="#compare">Compare</a><a href="#tips">Growth tips</a><a href="#contact">Contact</a></nav><button class="btn yel" id="login">Client login</button></header>
 <main id="homeview">
 <section class="hero band"><div class="copy">
 <h1>Grow your business with more <em>Google reviews</em></h1>
@@ -191,6 +222,28 @@ table{width:100%;border-collapse:collapse;margin-top:14px;font-variant-numeric:t
 #more{margin-top:20px;background:var(--tint);color:var(--ink);padding:0 22px}.note{color:var(--soft);font-size:14px;margin-top:18px}
 footer{background:light-dark(#17142a,#0b0913);color:#f4f2fc;display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between;padding-block:48px!important}footer{align-items:center}.soc{display:flex;flex-wrap:wrap;gap:14px}.soc a{display:flex;align-items:center;gap:14px;color:#fff;text-decoration:none;font-weight:600;line-height:1.35;padding:12px 22px 12px 12px;border-radius:18px;background:#ffffff12;border:1px solid #ffffff1f;transition:background .2s,transform .2s}.soc a:hover{background:#ffffff24;transform:translateY(-2px)}.soc a{min-width:0;max-width:100%}.soc a>span:last-child{overflow-wrap:anywhere;min-width:0}.soc small{display:block;font-weight:400;font-size:13px;color:#c9c4dc}.soc .ic{font-size:23px}@media(max-width:600px){.soc,.soc a{width:100%}}footer h3{margin-bottom:6px}
 </style>
+<main id="whyview" class="page" hidden><section class="band"><div class="mid"><span class="pill">Why reviews matter</span><h1>Your Google profile is your new shop board</h1><p class="soft" style="max-width:640px">Before people walk in, they look you up on Google. What they see there decides whether they come to you or go next door.</p></div>
+<h2 style="text-align:center;margin-top:64px">What a customer does before choosing you</h2>
+<div class="steps why4">
+<div class="card"><h3>They search</h3><p class="soft">“Dentist near me”, “salon near me”, “car service near me”. Google shows a short list of places.</p></div>
+<div class="card"><h3>They compare the stars</h3><p class="soft">The rating and the number of reviews sit right next to your name, beside your competitors’.</p></div>
+<div class="card"><h3>They read the latest reviews</h3><p class="soft">A few recent reviews tell them what to expect: the service, the price and how you treat people.</p></div>
+<div class="card"><h3>They call or visit</h3><p class="soft">One tap to call or get directions. If you look less trusted, that tap goes to someone else.</p></div>
+</div>
+<h2 style="text-align:center;margin-top:72px">What customers notice first</h2>
+<div class="steps">
+<div class="card"><span class="ic" style="--c:#ffc914;color:#17142a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.8 6.3 .8-4.6 4.300 1.200 6.300L12 17.100l-5.600 3.100 1.200-6.300L3 9.600l6.300-.8z"/></svg></span><h3>Your rating</h3><p class="soft">Most people skip places with a low rating, even when the service is good.</p></div>
+<div class="card"><span class="ic" style="--c:#6b1ff2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span><h3>How many reviews</h3><p class="soft">A 4.5 from 300 people feels safer than a 4.8 from 12.</p></div>
+<div class="card"><span class="ic" style="--c:#e3123f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v5l3 2"/></svg></span><h3>How recent they are</h3><p class="soft">Reviews from this week show you are open, busy and still doing good work.</p></div>
+<div class="card"><span class="ic" style="--c:#6b1ff2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10v8H8l-4 3zM14 10h6v8l-3-2h-3"/></svg></span><h3>Your replies</h3><p class="soft">Polite replies, even to a bad review, show new customers that you care.</p></div>
+</div></section>
+<div data-benefits></div>
+<section class="band"><div class="card cnote"><p><b>How do you compare with businesses near you?</b><br><span class="soft">See your rating and review count next to similar businesses in your area.</span></p><a class="btn vio" href="#compare">Compare my business</a></div></section></main>
+<main id="cmpview" class="page" hidden><section class="band"><div class="cmpwrap">
+<div id="cmpask" class="mid"><span class="pill">Compare</span><h1>See how you compare nearby</h1><p class="soft" style="max-width:600px">Enter your business code to see your rating and reviews next to similar businesses around you.</p>
+<form class="cform" id="cfind"><label class="vh" for="ccode">Business code</label><input id="ccode" autocomplete="off" spellcheck="false" placeholder="Enter your business code"><button class="btn vio">Compare</button></form><p id="cmsg" class="soft" role="status"></p>
+<p class="soft">Or try a sample: <button class="link" type="button" data-cmp="US-SMILE-4P8K2W">dental clinic</button>, <button class="link" type="button" data-cmp="US-STYLE-9R3TQX">salon</button>, <button class="link" type="button" data-cmp="US-TORQ-6JD2MN">car care</button></p></div>
+<div id="cmpout" hidden></div></div></section></main>
 <main id="dash" hidden>
 <section class="band"><div class="who"><span class="ic" id="ini" style="--c:#ffc914;color:#17142a" aria-hidden="true"></span><div><h1 id="name" tabindex="-1"></h1><p id="meta" class="soft"></p><p id="sample">Sample data for demonstration</p></div><button id="back">Check another business</button></div></section>
 <section class="band" style="padding-top:0"><div class="card" id="plan"></div><div id="kpi"></div><div class="card" id="tip"><span class="ic" style="--c:#6b1ff2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M8.500 15a6 6 0 1 1 7 0v0h-7z"/></svg></span><div><small>Tip for this week</small><h3 id="tiph"></h3><p id="tipp" class="soft"></p></div></div><div class="card panel"><div class="bar"><h2 id="find2"></h2><div class="seg" role="group" aria-label="Period"><button data-p="7">7 days</button><button data-p="30">30 days</button><button data-p="0">Since joining</button></div></div><p id="read"></p><div id="bars" role="img"></div><div id="axis"></div></div></section>
@@ -220,7 +273,7 @@ let client=null,period=30,all=false;
 /* Calculator reuses the sales section from Plans, so edit it once there. */
 document.querySelectorAll('[data-benefits]').forEach(d=>{const c=$('benefits').cloneNode(true);c.removeAttribute('id');d.replaceWith(c)});
 $('stars').innerHTML=[0,1,2,3,4].map(i=>`<path transform="translate(${90+i*18} 70) scale(.52)" d="M0-15 4.4-5 15-4 7 3.500 9.500 14 0 8.500-9.500 14-7 3.500-15-4-4.400-5Z"/>`).join('');
-async function open(raw,fromHash){
+async function open(raw,fromHash,to='dashboard'){
   const code=raw.trim().toUpperCase();$('code').value=code;
   if(!/^[A-Z0-9-]{8,30}$/.test(code)){$('msg').textContent='Enter the full business code we gave you.';return}
   $('msg').textContent='Opening your dashboard…';
@@ -231,18 +284,20 @@ async function open(raw,fromHash){
     client=await r.json();
   }catch{$('msg').textContent='The dashboard could not load. Check your connection and try again.';if(fromHash)location.hash='home';return}
   $('msg').textContent='';all=false;store.set('code',code);
-  if(location.hash==='#dashboard')route();else location.hash='dashboard';
+  if(location.hash==='#'+to)route();else location.hash=to;
 }
-const VIEWS={dashboard:'dash',how:'howview',plans:'plansview',calculator:'calcview',tips:'tipsview'};
+const VIEWS={dashboard:'dash',why:'whyview',compare:'cmpview',how:'howview',plans:'plansview',calculator:'calcview',tips:'tipsview'};
 function route(){
   const h=location.hash.slice(1)||'home';
+  if(h==='compare'&&!client){const c=store.get('code');if(c&&!cmpTried){cmpTried=true;return open(c,true,'compare')}}
   if(h==='dashboard'&&!client){const c=store.get('code');if(c)return open(c,true);location.hash='home';return}
   $('login').textContent=client||store.get('code')?'My dashboard':'Client login';
   document.querySelectorAll('header nav a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   const cur=document.querySelector('header nav [aria-current]');if(cur)cur.parentNode.scrollLeft=cur.offsetLeft-cur.parentNode.offsetLeft-60;
   if(h==='contact'){$('contact').scrollIntoView();return}
   const v=VIEWS[h]||'homeview';
-  ['homeview','dash','howview','plansview','calcview','tipsview'].forEach(i=>$(i).hidden=i!==v);
+  ['homeview','dash','howview','plansview','calcview','tipsview','whyview','cmpview'].forEach(i=>$(i).hidden=i!==v);
+  if(v==='cmpview')drawCmp();
   if(v==='dash'){draw();$('name').focus({preventScroll:true})}
   if(v==='homeview'&&h!=='home'&&$(h))$(h).scrollIntoView();else scrollTo({top:0,behavior:'instant'});
 }
@@ -303,5 +358,26 @@ $('cform').oninput=calc;$('cform').onsubmit=e=>e.preventDefault();
 document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{add=+b.dataset.add;calc()});
 calc();
 addEventListener('claude:export',e=>{if(client&&!$('dash').hidden)e.detail.setRows('#log',[...client.days].reverse().map(d=>({Date:d.date,'New reviews':d.added,Rating:d.rating})))});
+let cmpTried=false;
+function drawCmp(){
+  $('cmpask').hidden=!!client;$('cmpout').hidden=!client;if(!client)return;
+  const c=client,days=c.days,last=days.at(-1),me={name:c.name,rating:last?last.rating:c.startRating,reviews:c.startReviews+total(days,'added'),me:true};
+  const near=c.nearby||[],esc=t=>String(t).replace(/[&<>"]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]));
+  const head=`<div class="cmphead"><div><span class="pill">Compare</span><h1>${esc(c.name)} vs businesses nearby</h1><p class="soft">${esc(c.category)}, ${esc(c.area)}. Similar businesses within about 2 km.</p></div><button class="btn ghost" type="button" id="cback">Check another business</button></div>`;
+  if(!near.length){$('cmpout').innerHTML=head+'<div class="card cnote"><p>We are adding the businesses near you. Check back after your next update.</p></div>';$('cback').onclick=cmpReset;return}
+  const all=[me,...near].sort((a,b)=>b.reviews-a.reviews||b.rating-a.rating),rank=all.indexOf(me)+1,top=all[0],max=top.reviews||1;
+  const avg=near.reduce((s,n)=>s+n.rating,0)/near.length,gap=top.me?0:top.reviews-me.reviews+1;
+  const kp=[['Your rank by reviews',`#${rank} of ${all.length}`,rank===1?'You lead this list':`${nf(top.reviews)} at #1`],['Your rating',me.rating.toFixed(1),`Nearby average ${avg.toFixed(1)}`],['To reach #1',gap?`${nf(gap)} reviews`:'You are #1',gap?'Needed to lead the list':'Keep it with fresh reviews']];
+  const rows=all.map((n,i)=>`<div class="crow${n.me?' me':''}"><span class="rk">${i+1}</span><span class="nm"><b>${esc(n.name)}${n.me?' (you)':''}</b><small>${n.me?'Your business':`${n.km.toFixed(1)} km away`}</small></span><span class="br"><i style="width:calc(${n.reviews/max*100}% - 60px)"></i><span>${nf(n.reviews)}</span></span><span class="rt">${n.rating.toFixed(1)}</span></div>`).join('');
+  $('cmpout').innerHTML=head+(c.sample?'<p class="soft" style="margin:-8px 0 18px"><span class="smp">Sample data with made-up businesses</span></p>':'')+
+    `<div class="ckpi">${kp.map(k=>`<div class="card"><p class="soft">${k[0]}</p><p class="num">${k[1]}</p><small class="soft">${k[2]}</small></div>`).join('')}</div>`+
+    `<div class="card clist"><div class="crow chdr"><span class="rk">#</span><span class="nm">Business</span><span class="br">Google reviews</span><span class="rt">Rating</span></div>${rows}</div>`+
+    `<div class="card cnote"><p>${gap?`<b>About ${nf(gap)} more reviews would put you at the top of this list.</b> `:'<b>You have the most reviews nearby.</b> '}<span class="soft">Ratings and review counts are taken from Google Maps${last?' on '+day(last.date,1):''}. Distances are approximate.</span></p><a class="btn vio" target="_blank" rel="noopener" href="https://wa.me/918618198291?text=${encodeURIComponent(`Hi The Spotlight Studio, I compared ${c.name} with nearby businesses and would like more reviews.`)}"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>Talk to us</a></div>`;
+  $('cback').onclick=cmpReset;
+}
+function cmpReset(){client=null;store.set('code','');cmpTried=true;$('ccode').value='';drawCmp();scrollTo({top:0,behavior:'instant'})}
+$('cfind').onsubmit=e=>{e.preventDefault();cmpOpen($('ccode').value)};
+document.querySelectorAll('[data-cmp]').forEach(b=>b.onclick=()=>cmpOpen(b.dataset.cmp));
+function cmpOpen(code){const m=$('msg');open(code,false,'compare').then(()=>{$('cmsg').textContent=m.textContent;})}
 addEventListener('hashchange',route);route();
 }</script></body></html>

@@ -1,4 +1,4 @@
-{"name":"Brightline Dental Care","category":"Dental clinic","area":"Austin TX","startDate":"2026-10-05","startReviews":64,"startRating":4.1,"plan":{"price":75,"target":50,"start":"2026-12-01"},"sample":true,"days":[
+{"name":"Brightline Dental Care","category":"Dental clinic","area":"Austin TX","startDate":"2026-10-05","startReviews":64,"startRating":4.1,"plan":{"price":75,"target":50,"start":"2026-12-01"},"sample":true,"nearby":[{"name":"Lakeview Family Dental","rating":4.7,"reviews":388,"km":0.5},{"name":"Capital Smiles","rating":4.4,"reviews":276,"km":0.9},{"name":"Oak Hill Dentistry","rating":4.3,"reviews":149,"km":1.4},{"name":"Bright Path Dental","rating":4.6,"reviews":92,"km":1.9}],"days":[
 {"date":"2026-10-05","added":1,"rating":4.1},
 {"date":"2026-10-06","added":2,"rating":4.1},
 {"date":"2026-10-07","added":2,"rating":4.2},
