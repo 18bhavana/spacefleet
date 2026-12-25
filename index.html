@@ -212,7 +212,7 @@ header nav{display:flex;gap:20px;font-size:15px}header nav a{color:var(--soft);t
 <div class="calc"><form id="cform" class="card">
 <div class="two"><div><label for="crate">Current rating</label><input type="number" id="crate" min="1" max="5" step="0.1" inputmode="decimal" value="3.8"></div><div><label for="ccount">Current reviews</label><input type="number" id="ccount" min="0" max="100000" step="1" inputmode="numeric" value="100"></div></div>
 <fieldset><legend>New reviews</legend><div class="seg"><button type="button" data-add="50">50</button><button type="button" data-add="100">100</button><button type="button" data-add="300">300</button></div></fieldset>
-<div><label for="cavg">Average rating of the new reviews <output id="cavgo" for="cavg"></output></label><input type="range" id="cavg" min="3" max="5" step="0.1" value="5"><small>This depends on how happy your customers are, so try a lower number too.</small></div>
+<div><label for="cavg">Average rating of the new reviews <output id="cavgo" for="cavg"></output></label><input type="range" id="cavg" min="1" max="5" step="0.1" value="5"><small>This depends on how happy your customers are, so try a lower number too.</small></div>
 </form>
 <div class="card out"><div class="jump" aria-live="polite"><div><p>Today</p><p class="num" id="cnow"></p><p id="cnown"></p></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg><div><p>Could become</p><p class="num" id="cnew"></p><p id="cnewn"></p></div></div>
 <div id="crows"></div><a class="btn yel" id="cwa" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>Discuss this on WhatsApp</a></div></div>
