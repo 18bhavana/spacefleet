@@ -201,7 +201,7 @@ header nav{display:flex;gap:20px;font-size:15px}header nav a{color:var(--soft);t
 #cform{display:grid;gap:24px;align-content:start}#cform label,#cform legend{display:block;font-weight:600;margin-bottom:8px;padding:0}#cform fieldset{border:0;margin:0;padding:0}
 #cform input[type=number]{width:100%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px;font-size:20px;font-weight:600}
 #cform input[type=range]{width:100%;min-height:44px;accent-color:var(--mark);margin:0}#cform output{float:right;color:var(--mark);font-size:20px;line-height:1.3}#cform small{display:block;color:var(--soft);font-size:14px;line-height:1.5}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}#cform .seg button{flex:1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}#cform .seg button{flex:1}.cust{display:flex;align-items:center;gap:12px;margin-top:10px}.cust label{margin:0;font-size:14px;color:var(--soft);white-space:nowrap}.cust input{flex:1;min-width:0;max-width:160px}
 .out{background:linear-gradient(150deg,#7a30ff,#4a0dc0)!important;color:#fff;display:grid;gap:26px;align-content:space-between}
 .jump{display:flex;align-items:center;gap:clamp(14px,3vw,30px)}.jump p{line-height:1.4}.jump .num{font-size:clamp(50px,7vw,84px);line-height:1}.jump div:first-child .num{opacity:.65}.jump svg{width:34px;flex:none;fill:none;stroke:var(--yel);stroke-width:2.500;stroke-linecap:round;stroke-linejoin:round}
 #crows{display:grid;gap:6px}#crows p{display:grid;grid-template-columns:3.600em minmax(0,1fr) 4em 3.400em;gap:12px;align-items:center;padding:9px 12px;border-radius:12px;font-size:15px;font-variant-numeric:tabular-nums;line-height:1.3}#crows p.on{background:#ffffff26;font-weight:600}#crows i{height:10px;border-radius:9px;background:#ffffff2b;overflow:hidden}#crows i b{display:block;height:100%;border-radius:9px;background:#fff}#crows .on i b{background:var(--yel)}#crows span:nth-child(n+3){text-align:right}
@@ -211,7 +211,7 @@ header nav{display:flex;gap:20px;font-size:15px}header nav a{color:var(--soft);t
 <main id="calcview" class="page" hidden><section class="band"><div class="mid"><h1>See what new reviews could do for you</h1><p class="soft">Enter the numbers from your Google profile.</p></div>
 <div class="calc"><form id="cform" class="card">
 <div class="two"><div><label for="crate">Current rating</label><input type="number" id="crate" min="1" max="5" step="0.1" inputmode="decimal" value="3.8"></div><div><label for="ccount">Current reviews</label><input type="number" id="ccount" min="0" max="100000" step="1" inputmode="numeric" value="100"></div></div>
-<fieldset><legend>New reviews</legend><div class="seg"><button type="button" data-add="50">50</button><button type="button" data-add="100">100</button><button type="button" data-add="300">300</button></div></fieldset>
+<fieldset><legend>New reviews</legend><div class="seg"><button type="button" data-add="50">50</button><button type="button" data-add="100">100</button><button type="button" data-add="300">300</button></div><div class="cust"><label for="cadd">Or type your own</label><input type="number" id="cadd" min="1" max="10000" step="1" inputmode="numeric" placeholder="e.g. 200"></div></fieldset>
 <div><label for="cavg">Average rating of the new reviews <output id="cavgo" for="cavg"></output></label><input type="range" id="cavg" min="1" max="5" step="0.1" value="5"><small>This depends on how happy your customers are, so try a lower number too.</small></div>
 </form>
 <div class="card out"><div class="jump" aria-live="polite"><div><p>Today</p><p class="num" id="cnow"></p><p id="cnown"></p></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg><div><p>Could become</p><p class="num" id="cnew"></p><p id="cnewn"></p></div></div>
@@ -360,8 +360,9 @@ document.querySelector('#dash .seg').onclick=e=>{if(e.target.dataset.p){period=+
 $('back').onclick=()=>{client=null;store.set('code','');store.set('typed','');$('code').value='';location.hash='home'};
 $('more').onclick=()=>{all=true;draw()};
 let add=100;
-try{const v=JSON.parse(store.get('calc'));if(v){$('crate').value=v[0];$('ccount').value=v[1];$('cavg').value=v[2];add=v[3]}}catch{}
+try{const v=JSON.parse(store.get('calc'));if(v){$('crate').value=v[0];$('ccount').value=v[1];$('cavg').value=v[2];add=v[3];if(![50,100,300].includes(add))$('cadd').value=add}}catch{}
 function calc(){
+  const cv=$('cadd').valueAsNumber;if($('cadd').value!==''&&Number.isInteger(cv)&&cv>=1&&cv<=10000)add=cv;
   const rt=$('crate').valueAsNumber,n=$('ccount').valueAsNumber,avg=+$('cavg').value;
   store.set('calc',JSON.stringify([$('crate').value,$('ccount').value,avg,add]));
   $('cavgo').textContent=avg.toFixed(1);
@@ -372,11 +373,11 @@ function calc(){
   const after=k=>(n?rt*n+avg*k:avg*k)/(n+k);
   $('cnow').textContent=n?rt.toFixed(1):'–';$('cnown').textContent=`${nf(n)} reviews`;
   $('cnew').textContent=after(add).toFixed(1);$('cnewn').textContent=`${nf(n+add)} reviews`;
-  $('crows').innerHTML='<p><span>Added</span><span></span><span>Total</span><span>Rating</span></p>'+[0,50,100,300].map(k=>`<p class="${k===add?'on':''}"><span>${k?`+${k}`:'Today'}</span><i><b style="width:${(n+k)/(n+300)*100}%"></b></i><span>${nf(n+k)}</span><span>${k?after(k).toFixed(1):n?rt.toFixed(1):'–'}</span></p>`).join('');
+  $('crows').innerHTML='<p><span>Added</span><span></span><span>Total</span><span>Rating</span></p>'+[...new Set([0,50,100,300,add])].sort((a,b)=>a-b).map(k=>`<p class="${k===add?'on':''}"><span>${k?`+${nf(k)}`:'Today'}</span><i><b style="width:${(n+k)/(n+Math.max(300,add))*100}%"></b></i><span>${nf(n+k)}</span><span>${k?after(k).toFixed(1):n?rt.toFixed(1):'–'}</span></p>`).join('');
   $('cwa').href='https://wa.me/918618198291?text='+encodeURIComponent(`Hi The Spotlight Studio, my business has ${n} Google reviews${n?` and a ${rt.toFixed(1)} rating`:''}. I would like to add ${add} more.`);
 }
 $('cform').oninput=calc;$('cform').onsubmit=e=>e.preventDefault();
-document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{add=+b.dataset.add;calc()});
+document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{$('cadd').value='';add=+b.dataset.add;calc()});
 calc();
 addEventListener('claude:export',e=>{if(client&&!$('dash').hidden)e.detail.setRows('#log',[...client.days].reverse().map(d=>({Date:d.date,'New reviews':d.added,Rating:d.rating})))});
 let cmpTried=false;
