@@ -287,6 +287,8 @@ const TIPS=[
 ['Check your phone number','Call the number on your profile and make sure it reaches you.'],
 ['Refresh your business description','Say what you do, where you are and what you are known for.'],
 ['Answer common questions','Put prices, parking or booking details in your description or posts.']];
+function isPro(){try{return localStorage.getItem('tier')==='pro'}catch(e){return false}}
+function shownPrice(p){return isPro()?({50:4000,100:7500}[p.target]??p.price):p.price}
 let client=null,period=30,all=false;
 /* Calculator reuses the sales section from Plans, so edit it once there. */
 document.querySelectorAll('[data-benefits]').forEach(d=>{const c=$('benefits').cloneNode(true);c.removeAttribute('id');d.replaceWith(c)});
@@ -341,7 +343,7 @@ function draw(){
   const p=c.plan;$('plan').hidden=!p;
   if(p){
     const got=Math.max(0,total(days.filter(d=>d.date>=p.start),'added')),pc=Math.floor(got/p.target*100),left=p.target-got;
-    $('plan').innerHTML=`<div><p>Your plan</p><p class="num">₹${nf(p.price)}</p><p class="soft">Target of ${nf(p.target)} reviews</p></div><div><div class="bar"><h3>${nf(got)} of ${nf(p.target)} reviews received</h3><b>${pc}%</b></div><div class="track" role="progressbar" aria-label="Plan progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(100,pc)}"><i style="width:${Math.min(100,pc)}%"></i></div><p class="soft">${left>0?`${nf(left)} to go`:left?`Target reached, plus ${nf(-left)} extra`:'Target reached'}. Counting from ${day(p.start,1)}.</p></div>`+(pc<80?'':`<div class="renew"><p><b>${left>0?'You are close to your target.':'You have reached your target.'}</b> Renew now to keep the growth going.</p><div class="acts"><a class="btn vio" target="_blank" rel="noopener" href="https://wa.me/918618198291?text=${encodeURIComponent(`Hi The Spotlight Studio, I would like to renew the plan for ${c.name}`)}"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>Renew on WhatsApp</a><a class="btn ghost" href="tel:+918618198291">Call 86181 98291</a></div></div>`);
+    $('plan').innerHTML=`<div><p>Your plan</p><p class="num">₹${nf(shownPrice(p))}</p><p class="soft">Target of ${nf(p.target)} reviews</p></div><div><div class="bar"><h3>${nf(got)} of ${nf(p.target)} reviews received</h3><b>${pc}%</b></div><div class="track" role="progressbar" aria-label="Plan progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(100,pc)}"><i style="width:${Math.min(100,pc)}%"></i></div><p class="soft">${left>0?`${nf(left)} to go`:left?`Target reached, plus ${nf(-left)} extra`:'Target reached'}. Counting from ${day(p.start,1)}.</p></div>`+(pc<80?'':`<div class="renew"><p><b>${left>0?'You are close to your target.':'You have reached your target.'}</b> Renew now to keep the growth going.</p><div class="acts"><a class="btn vio" target="_blank" rel="noopener" href="https://wa.me/918618198291?text=${encodeURIComponent(`Hi The Spotlight Studio, I would like to renew the plan for ${c.name}`)}"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>Renew on WhatsApp</a><a class="btn ghost" href="tel:+918618198291">Call 86181 98291</a></div></div>`);
   }
   const now=new Date(),week=Math.floor((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5+3)/7),t=TIPS[(week+c.name.length)%TIPS.length];
   $('tiph').textContent=t[0];$('tipp').textContent=t[1];
@@ -407,6 +409,6 @@ b.onclick=()=>set(true);$('drwx').onclick=$('drwbg').onclick=()=>set(false);
 d.addEventListener('click',e=>{if(e.target.closest('a'))setTimeout(()=>set(false),0)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!d.hidden)set(false)});
 addEventListener('resize',()=>{if(!d.hidden&&innerWidth>860)set(false)});})();
-try{if(/[?&]std\b/.test(location.search))localStorage.removeItem('tier');if(localStorage.getItem('tier')==='pro'){$('p50').textContent='₹4,000';$('p100').textContent='₹7,500'}}catch(e){}
+try{if(/[?&]std\b/.test(location.search))localStorage.removeItem('tier');if(isPro()){$('p50').textContent='₹4,000';$('p100').textContent='₹7,500'}}catch(e){}
 addEventListener('hashchange',route);route();
 }</script></body></html>
